@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090611">
+  <title>NOOR SCHOOL KILLER</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="glow glow-a"></div><div class="glow glow-b"></div>
+  <header class="topbar">
+    <div class="brand">
+      <div class="plane">➤</div>
+      <div><h1>NOOR SCHOOL <span>KILLER</span></h1><small>Chat · Connect · Be Legend</small></div>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn" id="searchFocus" aria-label="جستجو">⌕</button>
+      <button class="icon-btn" id="themeToggle" aria-label="تغییر تم">☾</button>
+      <button class="icon-btn" aria-label="اعلان‌ها">♧</button>
+      <img class="noor-mark" src="logo.png" alt="نشان نور">
+    </div>
+  </header>
+
+  <main class="layout">
+    <nav class="rail">
+      <button class="rail-item active" data-tab="chats"><b>●</b><span>چت‌ها</span></button>
+      <button class="rail-item" data-tab="friends"><b>♧</b><span>دوستان</span></button>
+      <button class="rail-item" data-tab="profile"><b>♙</b><span>پروفایل</span></button>
+      <button class="rail-item" data-tab="settings"><b>⚙</b><span>تنظیمات</span></button>
+      <button class="rail-item logout" id="logoutBtn"><b>⇥</b><span>خروج</span></button>
+      <div class="rail-sign">♛<small>NOOR SCHOOL<br>KILLER</small></div>
+    </nav>
+
+    <aside class="contacts panel">
+      <div class="list-head"><h2 id="listTitle">گفت‌وگوها</h2><button class="tiny-btn" id="newChat">＋</button></div>
+      <input id="userSearch" class="search" placeholder="جستجوی کاربر یا چت..." autocomplete="off">
+      <div id="contactList" class="contact-list">
+        <div class="empty">برای شروع، وارد حساب خودت شو.</div>
+      </div>
+      <div class="account-strip">
+        <div class="avatar mini">N</div>
+        <div class="account-meta"><b id="myName">مهمان</b><small id="myStatus">وارد نشده</small></div>
+        <span class="online-dot"></span>
+      </div>
+    </aside>
+
+    <section class="conversation panel">
+      <div class="chat-head">
+        <div class="avatar" id="chatAvatar">N</div>
+        <div class="chat-person"><b id="chatName">به NOOR خوش آمدی</b><small id="chatStatus">یک گفت‌وگو انتخاب کن</small></div>
+        <div class="chat-tools"><button class="icon-btn" title="تماس">♧</button><button class="icon-btn" title="اطلاعات">⋮</button></div>
+      </div>
+      <div class="messages" id="messages">
+        <div class="welcome">
+          <div class="watermark">نور</div>
+          <h2>به دنیای NOOR خوش اومدی</h2>
+          <p>برای چت واقعی، ثبت‌نام کن یا وارد حسابت شو.</p>
+          <button class="primary-btn" id="openAuth">ورود / ثبت‌نام</button>
+        </div>
+      </div>
+      <form class="composer" id="messageForm">
+        <button type="button" class="icon-btn" title="ایموجی">☺</button>
+        <input id="messageInput" placeholder="پیامت رو بنویس..." autocomplete="off" disabled>
+        <button type="submit" class="send-btn" id="sendBtn" disabled>➤</button>
+      </form>
+    </section>
+
+    <aside class="info panel">
+      <div class="large-emblem"><img src="logo.png" alt="نشان نور"></div>
+      <h2>NOOR SCHOOL <span>KILLER</span></h2>
+      <p class="subtitle">پیام‌رسان مدرسه نور</p>
+      <div class="status-pill"><i></i> ارتباط آنلاین</div>
+      <h3>ویژگی‌ها</h3>
+      <ul><li>چت خصوصی و زنده</li><li>جستجوی کاربران</li><li>طراحی دارک و مدرن</li><li>سازگار با موبایل</li></ul>
+      <p class="tagline">با هم، قوی‌تر...</p>
+    </aside>
+  </main>
+
+  <dialog id="authDialog" class="auth-dialog">
+    <form method="dialog" class="dialog-close"><button class="icon-btn">×</button></form>
+    <div class="dialog-emblem"><img src="logo.png" alt="نشان نور"></div>
+    <h2>ورود به NOOR</h2>
+    <p>برای شروع گفت‌وگو وارد شو یا حساب بساز.</p>
+    <form id="authForm" class="auth-form">
+      <input id="authName" placeholder="نام نمایشی (برای ثبت‌نام)" maxlength="30">
+      <input id="authEmail" type="email" placeholder="ایمیل" required>
+      <input id="authPassword" type="password" placeholder="رمز عبور" minlength="6" required>
+      <div class="auth-actions">
+        <button type="button" class="secondary-btn" id="signUpBtn">ثبت‌نام</button>
+        <button type="submit" class="primary-btn">ورود</button>
+      </div>
+    </form>
+    <small id="authMessage" class="auth-message">برای ثبت‌نام، نام نمایشی را هم وارد کن.</small>
+  </dialog>
+  <div id="toast" class="toast"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
